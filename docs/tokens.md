@@ -44,11 +44,25 @@
 ## 간격 / 라디우스 / 그림자 / 모션 / z-index
 
 `--tl-space-{1..16}`(4px 배수), `--tl-radius-{sm..full}`, `--tl-shadow-{sm,md,lg}`,
-`--tl-duration-{fast,base,slow}` + `--tl-ease-{out,in-out}`,
+`--tl-duration-{fast,base,slow}` + `--tl-ease-{out,in-out}`(모션 전체는 아래 "모션·로딩" 절),
 `--tl-z-{dropdown,sticky,overlay,modal,popover,toast}`.
+
+## 모션·로딩·유리
+
+| 변수 | 용도 |
+|---|---|
+| `--tl-spring-{tap,swap,list,sheet,bounce}` + `-duration` | 스프링(CSS `linear()` 근사). 누름/교체/목록/시트/통통. `recipes/core/motion.ts`의 `SPRING`과 같은 숫자 |
+| `--tl-duration-crossfade` | 뼈대 ↔ 내용 교차 페이드(280ms). 나가는 쪽·들어오는 쪽에 같은 값 |
+| `--tl-stagger-step` · `--tl-stagger-cap` · `--tl-rise-distance` | 차례로 떠오를 때의 간격(70ms)·상한(5)·거리(12px) |
+| `--tl-skeleton-base` · `--tl-skeleton-highlight` | 로딩 뼈대 shimmer 두 색(라이트/다크). 바탕·표면 위에서 보이도록 대비 검사 |
+| `--tl-glass-bg` · `--tl-glass-edge` · `--tl-glass-shadow` | 떠 있는 유리(플로팅 버튼). 글자색은 `--tl-fg` |
+
+클래스(`css/motion.css`): `.tl-skeleton`(`--pill` `--circle`), `.tl-swap`(`__skeleton` `__content`, `data-state`), `.tl-reveal`(`--tl-i`), `.tl-fold`(`__inner`, `data-open`),
+`.tl-press`, `.tl-glass`, `.tl-fab-dock` · `.tl-fab`(`--icon`). 쓰는 법은 `docs/ux-patterns.md`.
 
 ## 대비 보증
 
 `scripts/contrast.ts`가 색을 바꿀 때마다 실행하는 게이트다. 본문류(4.5:1)와
 UI/큰 텍스트류(3:1)를 라이트·다크 양쪽에서 검사한다. 새 시맨틱 조합을 추가하면
 `pairs()` 목록에도 추가한다 — 검사되지 않는 조합은 보증되지 않는 조합이다.
+뼈대 색은 글자가 아니라 "보여야 하는 것"이라 1.15:1(바탕·표면 위)을 하한으로 검사하고, 유리는 바탕·표면·낮은 표면 위에 합성한 색 위의 글자 대비(4.5:1)를 검사한다.

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/dark.css" />
     <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/motion.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -186,6 +187,20 @@
         background: var(--tl-danger-soft);
         color: var(--tl-danger);
       }
+
+      /* ---- 모션 & 로딩 데모 ---- */
+      .demo-row { display: flex; align-items: center; gap: var(--tl-space-4); margin-bottom: var(--tl-space-3); flex-wrap: wrap; }
+      .demo-track { position: relative; flex: 1; min-width: 200px; height: 2rem; background: var(--tl-surface-sunken); border-radius: var(--tl-radius-full); }
+      .demo-ball { position: absolute; top: 0.25rem; left: 0.25rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--tl-accent); }
+      .demo-ball.go { transform: translateX(var(--run, 300px)); }
+      .card-demo { background: var(--tl-surface); border: 1px solid var(--tl-border); border-radius: var(--tl-radius-lg); padding: var(--tl-space-4); }
+      .stage { position: relative; height: 16rem; overflow: auto; border: 1px solid var(--tl-border); border-radius: var(--tl-radius-lg); background: linear-gradient(135deg, #5b5fee 0%, #e0a437 50%, #4fce93 100%); }
+      .stage .stripe { height: 3rem; margin: 1rem; border-radius: var(--tl-radius-md); background: rgb(255 255 255 / 0.55); }
+      .stage .tl-fab-dock { position: sticky; bottom: 0; justify-content: center; padding-bottom: 1rem; }
+      .reveal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--tl-space-3); }
+      .reveal-grid > div { height: 4rem; border-radius: var(--tl-radius-md); background: var(--tl-surface); border: 1px solid var(--tl-border); }
+      button.demo { font: inherit; border: 1px solid var(--tl-border-strong); background: var(--tl-surface); color: var(--tl-fg); border-radius: var(--tl-radius-md); padding: var(--tl-space-2) var(--tl-space-4); }
+      .swap-content { background: var(--tl-surface); border: 1px solid var(--tl-border); border-radius: var(--tl-radius-lg); padding: var(--tl-space-4); }
     </style>
   </head>
   <body>
@@ -249,6 +264,75 @@
       </div>
     </section>
 
+
+    <section>
+      <h2>모션 — 스프링 (CSS linear(), recipes의 SPRING과 같은 숫자)</h2>
+      <p class="lede" style="margin-bottom: var(--tl-space-4)">공을 눌러 재생. 같은 거리를 이름만 다른 스프링으로 간다 — tap은 빠르고 단단하게, bounce는 튀어 오른다.</p>
+      <div id="spring-demo"></div>
+    </section>
+
+    <section>
+      <h2>로딩 — 뼈대 (.tl-skeleton)</h2>
+      <p class="lede" style="margin-bottom: var(--tl-space-4)">바탕 위(왼쪽)와 흰 카드 안(오른쪽) 모두에서 보여야 한다 — scripts/contrast.ts가 1.15:1 이상을 검사한다.</p>
+      <div class="demo-row" style="align-items: stretch">
+        <div style="flex: 1; display: grid; gap: var(--tl-space-3); padding: var(--tl-space-3)">
+          <i class="tl-skeleton tl-skeleton--pill" style="width: 40%; height: 1rem"></i>
+          <i class="tl-skeleton" style="height: 4rem"></i>
+          <i class="tl-skeleton tl-skeleton--circle" style="width: 3rem"></i>
+        </div>
+        <div class="card-demo" style="flex: 1; display: grid; gap: var(--tl-space-3)">
+          <i class="tl-skeleton tl-skeleton--pill" style="width: 40%; height: 1rem"></i>
+          <i class="tl-skeleton" style="height: 4rem"></i>
+          <i class="tl-skeleton tl-skeleton--pill" style="width: 60%; height: 1rem"></i>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>로딩 — 교차 페이드 (.tl-swap)</h2>
+      <p class="lede" style="margin-bottom: var(--tl-space-4)">뼈대와 내용이 겹쳐서 같은 시간 반대로 움직인다. 둘 다 안 보이는 순간이 없어야 한다(docs/verifying-motion.md).</p>
+      <div class="demo-row"><button class="demo tl-press" id="swap-btn">로딩 ↔ 완료 전환</button><span class="tag" id="swap-state">loading</span></div>
+      <div class="tl-swap" id="swap-demo" data-state="loading">
+        <div class="tl-swap__skeleton card-demo" style="display: grid; gap: var(--tl-space-3)">
+          <i class="tl-skeleton tl-skeleton--pill" style="width: 50%; height: 1.25rem"></i>
+          <i class="tl-skeleton" style="height: 3rem"></i>
+        </div>
+        <div class="tl-swap__content swap-content">
+          <strong>내용이 준비됐어요</strong>
+          <p style="margin: var(--tl-space-2) 0 0; color: var(--tl-fg-muted)">뼈대가 사라지는 동안 이 내용이 겹쳐서 나타난다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>등장 — 위치만 차례로 (.tl-reveal)</h2>
+      <p class="lede" style="margin-bottom: var(--tl-space-4)">불투명도는 움직이지 않는다(교차 페이드가 맡는다). 0, 1, 2… 순서로 70ms씩 늦게, 상한 5.</p>
+      <div class="demo-row"><button class="demo tl-press" id="reveal-btn">다시 재생</button></div>
+      <div class="reveal-grid" id="reveal-demo"></div>
+    </section>
+
+    <section>
+      <h2>접기/펼치기 (.tl-fold) · 누름 (.tl-press)</h2>
+      <div class="demo-row">
+        <button class="demo tl-press" id="fold-btn">펼치기/접기</button>
+        <button class="demo tl-press" disabled>비활성 (not-allowed, 눌려도 안 줄어든다)</button>
+      </div>
+      <div class="tl-fold" id="fold-demo" data-open="false">
+        <div class="tl-fold__inner">
+          <div class="card-demo" style="margin-top: var(--tl-space-2); height: 7rem; box-shadow: 0 0 0 4px var(--tl-accent-soft)">overflow가 풀려서 이 그림자 테두리가 잘리지 않는다</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>떠 있는 유리 + 플로팅 버튼 (.tl-glass .tl-fab)</h2>
+      <p class="lede" style="margin-bottom: var(--tl-space-4)">알록달록한 배경 위에서도 글자가 읽히고 뒤가 흐리게 비친다. 스크롤해 보면 뒤 내용이 지나간다.</p>
+      <div class="stage" id="stage">
+        <div class="stripe"></div><div class="stripe"></div><div class="stripe"></div><div class="stripe"></div><div class="stripe"></div><div class="stripe"></div><div class="stripe"></div>
+        <div class="tl-fab-dock"><button class="tl-fab tl-glass tl-press"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>포켓몬 찾기</button></div>
+      </div>
+    </section>
+
     <script>
       const swatches = [
         ["bg", "--tl-bg"],
@@ -309,6 +393,44 @@
         row.innerHTML = `<span class="tag">shadow-${s}</span><div class="shadow-box" style="box-shadow:var(--tl-shadow-${s})"></div>`;
         shadowEl.appendChild(row);
       }
+
+
+      // ---- 모션 & 로딩 데모 ----
+      const springNames = ["tap", "swap", "list", "sheet", "bounce"];
+      const springEl = document.getElementById("spring-demo");
+      for (const n of springNames) {
+        const row = document.createElement("div");
+        row.className = "demo-row";
+        row.innerHTML = `<span class="tag" style="width:6rem">spring-${n}</span><div class="demo-track"><div class="demo-ball" id="ball-${n}" style="transition: transform var(--tl-spring-${n}-duration) var(--tl-spring-${n})"></div></div>`;
+        row.querySelector(".demo-track").addEventListener("click", () => {
+          const ball = document.getElementById("ball-" + n);
+          const run = row.querySelector(".demo-track").clientWidth - 40;
+          ball.style.setProperty("--run", run + "px");
+          ball.classList.toggle("go");
+        });
+        springEl.appendChild(row);
+      }
+      const swap = document.getElementById("swap-demo");
+      document.getElementById("swap-btn").addEventListener("click", () => {
+        const next = swap.dataset.state === "loading" ? "ready" : "loading";
+        swap.dataset.state = next;
+        document.getElementById("swap-state").textContent = next;
+      });
+      const revealEl = document.getElementById("reveal-demo");
+      function playReveal() {
+        revealEl.innerHTML = "";
+        for (let i = 0; i < 9; i++) {
+          const c = document.createElement("div");
+          c.className = "tl-reveal";
+          c.style.setProperty("--tl-i", String(i));
+          revealEl.appendChild(c);
+        }
+      }
+      document.getElementById("reveal-btn").addEventListener("click", playReveal);
+      playReveal();
+      const fold = document.getElementById("fold-demo");
+      document.getElementById("fold-btn").addEventListener("click", () => (fold.dataset.open = String(fold.dataset.open !== "true")));
+      setTimeout(() => (swap.dataset.state = "ready"), 1200);
 
       const btnLight = document.getElementById("btn-light");
       const btnDark = document.getElementById("btn-dark");

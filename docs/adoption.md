@@ -23,6 +23,8 @@ bun add "github:tyange-labs/design-system"
 @import "@tyange-labs/design-system/tokens.css";
 @import "@tyange-labs/design-system/dark.css";
 @import "@tyange-labs/design-system/theme.css";
+@import "@tyange-labs/design-system/motion.css";   /* 선택: 모션·로딩 프리미티브(.tl-skeleton 등) */
+@import "@tyange-labs/design-system/base.css";     /* 선택: 포커스 링·커서 규칙(손가락/비활성 not-allowed) */
 
 @custom-variant dark (&:where(.dark, .dark *));
 ```
@@ -42,6 +44,7 @@ bun add "github:tyange-labs/design-system"
 /* src/index.css 최상단 */
 @import "@tyange-labs/design-system/tokens.css";
 @import "@tyange-labs/design-system/dark-auto.css"; /* OS 다크 설정을 따름 */
+@import "@tyange-labs/design-system/motion.css";    /* 선택: 모션·로딩 프리미티브 — 순수 CSS라 Tailwind 없이도 된다 */
 ```
 
 이후 컴포넌트 CSS(`App.css`)에서 `var(--tl-accent)`, `var(--tl-border)`처럼 그대로
@@ -89,3 +92,16 @@ DS는 폰트 파일을 갖지 않고 `--tl-font-sans` 변수(Pretendard Variable
 - **CDN** (빠르게 붙일 때): `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">`
 
 둘 다 로딩만 하면 `--tl-font-sans`가 자동으로 "Pretendard Variable"을 가리킨다.
+
+## 모션·로딩 UX 패턴 (선택)
+
+CSS 클래스(`.tl-skeleton`, `.tl-swap`, `.tl-glass`, `.tl-fab`, …)는 `motion.css`만 임포트하면 어떤 프레임워크에서도 쓴다. 상태·모션 라이브러리가 필요한 것은
+`recipes/`를 앱으로 복사해 쓴다(`recipes/README.md`):
+
+```bash
+mkdir -p src/ux
+cp -r node_modules/@tyange-labs/design-system/recipes/core node_modules/@tyange-labs/design-system/recipes/vue src/ux/
+```
+
+무엇을 언제 쓰는지는 `docs/ux-patterns.md`. 첫 페인트 전 흰 화면이 번쩍이지 않게 앱의 `index.html`에 바탕색 한 줄도 넣는다
+(`<style>html{background:#faf9f7}@media(prefers-color-scheme:dark){html{background:#171614}}</style>` — 값은 앱이 쓰는 `--tl-bg`와 같게).
