@@ -84,4 +84,18 @@
   --shadow-tl-sm: var(--tl-shadow-sm);
   --shadow-tl-md: var(--tl-shadow-md);
   --shadow-tl-lg: var(--tl-shadow-lg);
+
+  /* 모션: ease-tl-* 유틸리티. 길이는 --tl-spring-*-duration 변수를 arbitrary value로 쓴다(duration-[var(--tl-spring-tap-duration)]). */
+  --ease-tl-out: var(--tl-ease-out);
+  --ease-tl-in-out: var(--tl-ease-in-out);
+  --ease-tl-spring-tap: var(--tl-spring-tap);
+  --ease-tl-spring-swap: var(--tl-spring-swap);
+  --ease-tl-spring-list: var(--tl-spring-list);
+  --ease-tl-spring-sheet: var(--tl-spring-sheet);
+  --ease-tl-spring-bounce: var(--tl-spring-bounce);
+}
+
+/* animate-tl-shimmer 유틸리티. @keyframes tl-shimmer는 css/motion.css에 있으므로 motion.css도 임포트해야 한다. */
+@theme {
+  --animate-tl-shimmer: tl-shimmer 1.4s ease-in-out infinite;
 }
