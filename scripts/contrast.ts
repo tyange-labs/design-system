@@ -25,6 +25,11 @@ interface Palette {
   warningFg: HexColor;
   success: HexColor;
   successFg: HexColor;
+  // 로딩 뼈대(shimmer 두 색). 글자가 아니라 "보여야 하는 것"이라 별도 기준으로 검사한다(아래 SKELETON_MIN).
+  skeletonBase: HexColor;
+  skeletonHighlight: HexColor;
+  // 떠 있는 유리 배경(css/tokens.css의 --tl-glass-bg). 아래 composite()로 뒤 색 위에 합성해 글자 대비를 검사한다.
+  glass: { color: HexColor; alpha: number };
 }
 
 // light/dark 값은 css/tokens.css, css/dark.css와 반드시 동기화한다.
@@ -49,6 +54,9 @@ const light: Palette = {
   warningFg: "#ffffff",
   success: "#1f7a4d",
   successFg: "#ffffff",
+  skeletonBase: "#e4e1da",
+  skeletonHighlight: "#efede8",
+  glass: { color: "#ffffff", alpha: 0.62 },
 };
 
 const dark: Palette = {
@@ -71,6 +79,9 @@ const dark: Palette = {
   warningFg: "#1f1400",
   success: "#4fce93",
   successFg: "#03170d",
+  skeletonBase: "#2e2c27",
+  skeletonHighlight: "#3d3b36",
+  glass: { color: "#34322c", alpha: 0.58 },
 };
 
 // 검사할 (전경, 배경, 최소비율, 설명) 목록.
@@ -93,7 +104,27 @@ function pairs(p: Palette): Array<[string, HexColor, HexColor, number]> {
     ["danger on surface (large/UI)", p.danger, p.surface, 3.0],
     ["warning on surface (large/UI)", p.warning, p.surface, 3.0],
     ["success on surface (large/UI)", p.success, p.surface, 3.0],
+    // 로딩 뼈대: 바탕 위(페이지 전체 뼈대)와 표면 위(카드 안 뼈대) 모두에서 보여야 한다.
+    ["skeletonBase on bg (visible)", p.skeletonBase, p.bg, SKELETON_MIN],
+    ["skeletonBase on surface (visible)", p.skeletonBase, p.surface, SKELETON_MIN],
+    ["skeletonHighlight on surface (visible)", p.skeletonHighlight, p.surface, 1.05],
+    // 떠 있는 유리: 바탕·표면·낮은 표면 위에 띄웠을 때 글자가 읽혀야 한다(그보다 어두운/알록달록한 내용 위는 보증하지 않는다).
+    ["fg on glass over bg", p.fg, composite(p.glass.color, p.glass.alpha, p.bg), 4.5],
+    ["fg on glass over surface", p.fg, composite(p.glass.color, p.glass.alpha, p.surface), 4.5],
+    ["fg on glass over surfaceSunken", p.fg, composite(p.glass.color, p.glass.alpha, p.surfaceSunken), 4.5],
   ];
+}
+
+// 뼈대는 바탕·표면 어디에 놓여도 "빈 화면"으로 느껴지지 않을 만큼은 보여야 한다. 옅은 뼈대(바탕과 거의 같은 색)는
+// 실제로 "아무것도 안 보이는 구간"을 만들어 로딩이 깜빡이는 것처럼 느껴졌다(poketry-web 사례). 1.15:1은 그 사례의 값(1.24)과 실패한 값(≈1.0x) 사이의 하한.
+const SKELETON_MIN = 1.15;
+
+/** 불투명도 alpha인 전경 색을 뒤 색 위에 합성한 결과. */
+function composite(fg: HexColor, alpha: number, behind: HexColor): HexColor {
+  const f = hexToRgb(fg);
+  const b = hexToRgb(behind);
+  const mix = f.map((c, i) => Math.round(c * alpha + b[i]! * (1 - alpha)));
+  return `#${mix.map((c) => c.toString(16).padStart(2, "0")).join("")}` as HexColor;
 }
 
 function hexToRgb(hex: HexColor): [number, number, number] {
