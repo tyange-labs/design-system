@@ -1,24 +1,28 @@
 {
   "name": "@tyange-labs/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "tyange-labs 프로젝트들이 공유하는 디자인 토큰 (React/Vue/Solid 공통, Tailwind v4 선택 지원)",
+  "description": "tyange-labs 프로젝트들이 공유하는 디자인 토큰 + 모션/로딩 UX 프리미티브 (React/Vue/Solid 공통, Tailwind v4 선택 지원)",
   "type": "module",
   "license": "UNLICENSED",
   "exports": {
     "./tokens.css": "./css/tokens.css",
     "./dark.css": "./css/dark.css",
     "./dark-auto.css": "./css/dark-auto.css",
+    "./motion.css": "./css/motion.css",
     "./theme.css": "./css/theme.css",
     "./base.css": "./css/base.css",
     "./index.css": "./css/index.css"
   },
   "files": [
     "css",
-    "docs"
+    "docs",
+    "recipes"
   ],
   "scripts": {
     "contrast": "bun scripts/contrast.ts",
-    "preview": "bunx serve preview -l 4173"
+    "preview": "bunx serve preview -l 4173",
+    "springs": "bun scripts/springs.ts",
+    "test": "bun test recipes"
   }
 }

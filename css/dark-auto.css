@@ -41,5 +41,12 @@
     --tl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --tl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36);
     --tl-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.44);
+
+    --tl-skeleton-base: #2e2c27;
+    --tl-skeleton-highlight: #3d3b36;
+
+    --tl-glass-bg: rgb(52 50 44 / 0.58);
+    --tl-glass-edge: rgb(255 255 255 / 0.2);
+    --tl-glass-shadow: 0 8px 24px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.4);
   }
 }
