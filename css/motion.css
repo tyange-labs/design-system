@@ -137,9 +137,10 @@
   min-height: 0;
   overflow: hidden;
   visibility: hidden;
+  /* 닫히는 동안 overflow는 곧바로 hidden이어야 한다. 끝난 뒤에야 걸면(지연 전환) 줄어드는 상자 밖으로 안쪽 글자가 남아 잔상처럼 보인다. visibility만 끝난 뒤에 숨긴다. */
   transition:
     visibility 0s linear var(--tl-spring-sheet-duration),
-    overflow 0s var(--tl-spring-sheet-duration) allow-discrete;
+    overflow 0s allow-discrete;
 }
 .tl-fold[data-open="true"] > .tl-fold__inner {
   overflow: visible;

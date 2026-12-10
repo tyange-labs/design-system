@@ -13,6 +13,7 @@ tyange-dev)가 공유하는 디자인 시스템. 범위는 **토큰 레이어 + 
 쓰고, 원칙은 `docs/motion.md`·`docs/loading.md`를 따른다. 이 패턴들은 poketry-web에서 폰·데스크톱으로 확인하며 다듬은 것이라, 이미 겪은 실패
 (깜빡임, 잔상, 첫 클릭 헛돎, 비활성인데 동작, 빈 화면처럼 보이는 뼈대)의 해결이 들어 있다.
 
+0. **설계 전에 `docs/ux-principles.md`를 읽는다**(설명 문구 금지·한 정보는 한 곳·상세는 펼침·화면 합치기·반응과 로딩 등 판단 기준). 패턴 선택은 그 다음이다.
 1. 앱에 `tokens.css` + 다크 + `motion.css`(+ `base.css`)가 임포트돼 있는지 확인한다(`docs/adoption.md`).
 2. 상태·모션 라이브러리가 필요한 패턴이면 `recipes/core`·`recipes/vue`를 앱의 `src/ux/`로 복사한다(`recipes/README.md`).
 3. 만든 뒤 `docs/verifying-motion.md`의 방법으로 **프레임 단위로 잰다**(교차 페이드의 두 불투명도 합 ≈ 1). 폰에서만 생기는 것(터치·한글 입력기·키보드)은 확인하지 못했다고 보고한다.
