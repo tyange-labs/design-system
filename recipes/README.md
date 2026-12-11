@@ -4,7 +4,7 @@
 앱에 복사해서 쓴다. 어떤 패턴을 언제 쓰는지는 `docs/ux-patterns.md`.
 
 ```
-core/   프레임워크 무관 TS: motion.ts(스프링·교차 페이드·스크롤), keyedCache.ts(미리 받기), press.ts(IME 안전 누름), stableKey.ts(목록 키) + bun 테스트
+core/   프레임워크 무관 TS: motion.ts(스프링·교차 페이드·스크롤), keyedCache.ts(미리 받기), press.ts(IME 안전 누름), stableKey.ts(목록 키), refetchOnVisible.ts(돌아오면 다시 받기) + bun 테스트
 vue/    Vue 3 + motion-v: Reveal · Fold · CrossfadeSwap · SwapList · SkeletonRows · FloatingActionButton · ScrollTopButton · StickySave · useBooted
 ```
 

@@ -17,6 +17,7 @@ tyange-dev)가 공유하는 디자인 시스템. 범위는 **토큰 레이어 + 
 1. 앱에 `tokens.css` + 다크 + `motion.css`(+ `base.css`)가 임포트돼 있는지 확인한다(`docs/adoption.md`).
 2. 상태·모션 라이브러리가 필요한 패턴이면 `recipes/core`·`recipes/vue`를 앱의 `src/ux/`로 복사한다(`recipes/README.md`).
 3. 만든 뒤 `docs/verifying-motion.md`의 방법으로 **프레임 단위로 잰다**(교차 페이드의 두 불투명도 합 ≈ 1). 폰에서만 생기는 것(터치·한글 입력기·키보드)은 확인하지 못했다고 보고한다.
+3a. 소비·예산 화면이면 `docs/budget-model.md`(필수 보호 + 재량 한 숫자, 계산식, 불변식)를 먼저 읽는다.
 3b. 화면에 숫자·입력이 있으면 `docs/testing.md`대로 검사한다(불변식·한 글자씩 입력·수정 전 실패 확인). 사람이 눈으로 찾던 불일치는 테스트 한 건으로 남긴다.
 4. 새 패턴이나 새 실패 사례가 생기면 **같은 변경에서** `docs/ux-patterns.md`(표)·`docs/motion.md`/`docs/loading.md`(이유)·프리뷰(눈으로 볼 수 있게)에 올린다.
 
