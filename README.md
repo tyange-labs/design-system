@@ -31,6 +31,7 @@ Tailwind 없는 프로젝트(gotolib 등):
 ```
 
 스택별 자세한 적용법은 `docs/adoption.md`, **UX 패턴(첫 로딩·뼈대·교차 페이드·플로팅 버튼·접기·미리 받기·IME 안전 버튼)은 `docs/ux-patterns.md`**, 토큰 이름과 용도는 `docs/tokens.md`,
+**아이콘은 이모지가 아니라 lucide(`docs/icons.md`)**, 영상 보기 화면은 `docs/video-playback.md`,
 설계 근거는 `docs/decisions.md`를 참고한다.
 
 ## 미리보기
@@ -58,7 +59,7 @@ bun run springs    # 스프링 프리셋 → CSS linear() 값 (tokens.css에 옮
 
 ```
 css/       배포되는 CSS (tokens/dark/dark-auto/theme/base/motion/index)
-docs/      토큰 계약, 적용 가이드, 설계 결정, UX 패턴 카탈로그(ux-patterns/motion/loading/verifying-motion)
+docs/      토큰 계약, 적용 가이드, 설계 결정, UX 패턴 카탈로그(ux-patterns/motion/loading/verifying-motion), 아이콘(icons), 영상 보기(video-playback)
 recipes/   복사해서 쓰는 코드: core(프레임워크 무관 TS + 테스트) · vue(motion-v 컴포넌트)
 preview/   전 토큰·모션 렌더링 페이지 (오라클)
 scripts/   contrast.ts (WCAG 대비 + 뼈대 가시성 + 유리 글자 대비), springs.ts (스프링 → CSS linear())

@@ -84,6 +84,11 @@ CSS판 `.tl-swap`은 둘 다 한 칸에 겹쳐 렌더링해(grid stacking) 같�
 한글 입력 중에 입력칸 밖의 버튼을 누르면 브라우저가 첫 누름을 조합 확정에 써서 `pointerup`만 도착한다(콘솔 로그로 확인, `docs/ux-patterns.md`). `mousedown` 막기·입력 즉시 반영으로는 못 막는다.
 비활성 버튼은 `pointerup`도 받으므로 핸들러가 직접 건너뛰어야 한다. 이 둘을 한 곳(`recipes/core/press.ts`)에 두어 앱마다 다시 겪지 않게 한다.
 
+## 왜 아이콘에 이모지가 아니라 lucide 를 쓰는가
+- 이모지·유니코드 기호는 기기·앱·브라우저마다 그림과 크기가 달라(아이폰·안드로이드·Firefox) 줄마다 높이가 어긋나고, 글자색·굵기를 맞출 수 없다. 일부 기호(▶ ⏸ ✕)는 환경에 따라 이모지 그림으로 바뀌어 나온다.
+- 비교(2026-12-11, npm 주간 다운로드): lucide-react 1.5억 ≫ react-icons 1,231만 > Phosphor 866만 > Radix 807만 > Heroicons 645만 > Tabler 583만. 이미 tyange-money·poketry-web 이 `@lucide/vue` 를 쓴다. 모양이 한 세트로 일관된다.
+- Vue 는 `lucide-vue-next` 가 deprecated 라 `@lucide/vue`. 이름은 버전마다 바뀌므로(`Music` → 1.89 에 없음) 쓰기 전에 타입 검사로 확인한다. 자세히는 `docs/icons.md`.
+
 ## 다음 단계(컴포넌트 패키지)를 위해 미리 적어두는 것
 
 이번 1차는 토큰 레이어만 다루지만, 나중에 Base UI(React) / Reka UI(Vue) /

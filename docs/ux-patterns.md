@@ -22,6 +22,7 @@
 | 입력 중 목록이 입력을 잃지 않게 | — | `core/stableKey` | 아래 "목록 키" |
 | 안 본 알림·할 일 표시 | — | — | 아래 "알림은 아이콘 뱃지" |
 | 탭을 열어 둔 채 돌아오면 최신으로 | — | `core/refetchOnVisible` | 아래 "돌아오면 다시 받기" |
+| 영상 보기(실시간 변환·HLS): 진행 바 드래그·기본 컨트롤 겹침 | `pointer-events: none` + 사파리 전용 CSS | 참조 구현 `netfile-cli/web/…/VideoPlayer.vue` | [video-playback.md](video-playback.md) |
 | 소비 통제 예산(필수 보호 + 재량 한 숫자) | — | — | [budget-model.md](budget-model.md) |
 | 누르는 느낌 | `.tl-press` | `while-tap` + `SPRING.tap` | motion.md §1 |
 | 한글 입력 중에도 한 번에 눌리는 버튼 | — | `core/press` | 아래 "입력칸 옆 버튼" |
@@ -112,6 +113,10 @@
 - 탭은 자동으로 새로고침되지 않는다. `refetchOnVisible(load, { skip: () => dirty })`를 마운트에서 걸고 언마운트에서 해제한다. 고치는 중이면 `skip`.
 - 다시 받을 때 뼈대로 돌아가지 않아야 한다(`useBooted` 래치, loading.md §1).
 
+### 영상 보기
+- 컨트롤은 직접 그리고, 진행 바는 **손을 뗄 때만** 이동한다(드래그 중 중간 장면이 뜨는 것을 막는다). 기본 컨트롤은 `controls` 없음·CSS·터치 막기·`autoplay` 속성 대신 `play()` 로 끈다.
+- **아이폰 Firefox 는 영상 태그에 `controls` 를 스스로 붙인다** → 마운트 직후·이벤트마다 걷어낸다. 모든 상세·함정·확인법: [video-playback.md](video-playback.md).
+
 ### 그 밖에 poketry-web에 있는 참조 구현(복사용으로 뽑지는 않았다)
 - 아래에서 올라오는 바텀 시트(드래그로 닫기, 데스크톱에서는 가운데 시트): `src/pages/HomePage.vue`
 - 알약 → 엔트리 칸으로 날아가는 연출(도착점을 매 프레임 다시 읽어 스크롤을 따라감): `src/flight.ts`, `FlightLayer.vue`
@@ -130,3 +135,5 @@
 9. 다시 받는 화면이 뼈대로 돌아가지 않는가, 눌렀을 때 즉시 바뀌고 처리 중이 보이는가
 10. 짧은 기간·빈 상태·데이터가 한두 개일 때도 차트·목록이 자연스러운가
 11. 화면 숫자를 바꿨다면 [testing.md](testing.md)대로 불변식·회귀 테스트를 더했는가(수정 전 코드에서 실패하는지 확인)
+12. 아이콘·버튼 글리프가 이모지·유니코드 기호가 아니라 lucide 인가([icons.md](icons.md))
+13. 영상이 있는 화면이면 [video-playback.md](video-playback.md)의 체크리스트를 통과했는가(드래그 중 이동 안 함·기본 컨트롤 끄기·아이폰 Firefox 확인)
