@@ -32,7 +32,7 @@ import { Maximize, Pause, Play } from '@lucide/vue'
 | 이모지·기호 | lucide |
 |---|---|
 | ▶ / ⏸ | `Play` / `Pause` |
-| ⏪10 / 10⏩ | `RotateCcw` / `RotateCw` (+ 숫자 10) |
+| ⏪ / ⏩ (10초 이동) | `RotateCcw` / `RotateCw` (숫자 글자는 붙이지 않는다. 뜻은 `aria-label="10초 뒤로"`) |
 | ⤢ / ⤡ | `Maximize` / `Minimize` |
 | ✕ | `X` |
 | ← / → | `ArrowLeft` / `ArrowRight` (목록 이동은 `ChevronRight`) |
