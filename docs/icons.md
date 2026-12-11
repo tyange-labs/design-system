@@ -37,12 +37,12 @@ import { Maximize, Pause, Play } from '@lucide/vue'
 | ✕ | `X` |
 | ← / → | `ArrowLeft` / `ArrowRight` (목록 이동은 `ChevronRight`) |
 | 📁 | `Folder` |
-| 🎬 / 🎵 / 🖼 / 📄 / 📦 | `Film` / `Music` / `Image` / `FileText` / `Package` |
+| 🎬 / 🎵 / 🖼 / 📄 / 📦 | `Film` / `AudioLines` / `Image` / `FileText` / `Package` |
 
 ## 다른 라이브러리와 비교 (2026-12-11, npm 주간 다운로드)
 | 라이브러리 | React | Vue | 특징 |
 |---|---|---|---|
-| **lucide** | **1.5억** | `@lucide/vue` 122만 | 선 아이콘 1,900여 개, 일관된 모양, 트리 셰이킹, 공식 Vue·Solid·Svelte 패키지 |
+| **lucide** | **1.5억** | `@lucide/vue` 122만 | 선 아이콘 2,100여 개(별칭 포함), 일관된 모양, 트리 셰이킹, 공식 Vue·Solid·Svelte 패키지 |
 | react-icons | 1,231만 | — | 여러 세트 모음(모양이 섞이기 쉽다) |
 | Phosphor | 866만 | 14만 | 굵기 6단계(thin~fill, duotone) |
 | Radix Icons | 807만 | 4만 | 15px 격자, 개수 적음 |
@@ -52,4 +52,5 @@ import { Maximize, Pause, Play } from '@lucide/vue'
 
 - **결론: lucide 유지.** 점유율이 압도적이고(2위의 10배 이상) 이 저장소들이 이미 쓴다. 모양이 한 세트로 일관된다.
 - lucide 에 없는 아이콘이 필요하거나 굵기 변형이 필요하면 Phosphor, 아주 많은 종류가 필요하면 Tabler. **한 화면에서 세트를 섞지 않는다.**
-- 브랜드 로고(GitHub 등)는 lucide 에서 빠지는 추세라 `simple-icons`·Iconify 를 쓴다.
+- 브랜드 로고(GitHub 등)는 lucide 에 없다(`@lucide/vue` 1.89 에서 확인). `simple-icons`·Iconify 를 쓴다.
+- 이름은 버전마다 바뀐다(예: `Music` 은 1.89 에 없고 `AudioLines`·`Headphones` 가 있다). 쓰기 전에 `vue-tsc` 로 import 가 맞는지 확인한다.
