@@ -93,6 +93,17 @@ DS는 폰트 파일을 갖지 않고 `--tl-font-sans` 변수(Pretendard Variable
 
 둘 다 로딩만 하면 `--tl-font-sans`가 자동으로 "Pretendard Variable"을 가리킨다.
 
+## 아이콘 (lucide)
+
+아이콘·버튼 글리프는 이모지나 유니코드 기호(▶ ✕ → 📁)가 아니라 lucide 로 쓴다. 필요한 것만 이름으로 import 한다.
+
+```bash
+bun add @lucide/vue      # Vue (lucide-vue-next 는 npm 에서 deprecated)
+bun add lucide-react     # React
+```
+
+사용법·이모지 대응표·다른 라이브러리와의 비교는 `docs/icons.md`, 판단 기준은 `docs/ux-principles.md` 원칙 40.
+
 ## 모션·로딩 UX 패턴 (선택)
 
 CSS 클래스(`.tl-skeleton`, `.tl-swap`, `.tl-glass`, `.tl-fab`, …)는 `motion.css`만 임포트하면 어떤 프레임워크에서도 쓴다. 상태·모션 라이브러리가 필요한 것은
