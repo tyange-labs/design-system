@@ -31,6 +31,7 @@ netfile-cli 의 웹 화면(`tyange-labs` 가 아니라 `tyange/netfile-cli`, `we
 - **`relative` 와 `fixed` 를 같이 두지 않는다.** Tailwind 에서 `relative` 가 이겨 "화면 가득" 이 조용히 안 된다(아이콘·제목만 바뀌고 크기는 그대로). `:class="full ? 'fixed inset-0' : 'relative'"` 로 한쪽만 준다.
 - 작은 영상 안의 메뉴는 위쪽이 잘린다 → `max-h-[calc(100%-5.5rem)]` + 안쪽 스크롤.
 - 아이폰에는 요소 전체 화면이 없다(`document.fullscreenEnabled` 가 false) → 화면 가득 채우기로 대신하고, 그 밖에는 실제 전체 화면 + 가로 영상이면 안드로이드에서 가로 고정.
+- **건너뛰기를 입력마다 이동하면 연속으로 눌렀을 때 버퍼링이 폭주한다.** 아이폰 재생기는 이동할 때마다 받아 둔 것을 버리고 다시 받는다(탭 8번 = 이동 7번). 입력(두 번 탭·J/L·방향키·잠금 화면)은 쌓아 두고 **마지막 입력 350ms 뒤 한 번만 이동**한다. 쌓이는 동안 가려는 자리는 시간·진행 바에 먼저 보여 준다(`seeking` 이벤트를 세어 확인: 8번 탭 = 1회).
 - 한 번 탭을 바로 처리하면 두 번 탭이 안 된다. 터치만 300ms 지연하고 마우스는 즉시 처리한다.
 
 **확인 방법**: playwright `hasTouch` 로 두 번 탭·연속 탭, **CDP `Input.dispatchTouchEvent`** 로 길게 누르기와 진행 바 터치 끌기, UA 를 아이폰으로 바꾸고 `document.fullscreenEnabled` 를 false 로 덮어 아이폰 경로(슬라이더·PiP 없음, 화면 가득)를 흉내 낸다. 실제 아이폰 확인은 따로 필요하다.
